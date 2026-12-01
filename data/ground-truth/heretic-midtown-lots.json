@@ -1,0 +1,75 @@
+{
+  "file": "heretic-midtown-lots.png",
+  "size_px": [
+    1024,
+    1011
+  ],
+  "metres_per_pixel": 1.72705,
+  "orientation": "Pack frame, row 0 at top = largest y (along the avenues, NNE); image x runs along the streets.",
+  "rotation": "The pack frame is the true east/north frame turned 29 degrees anticlockwise (to_cells in tools/citypack.py: x = e*cos29 - n*sin29, y = e*sin29 + n*cos29). The street grid is therefore axis-aligned in the image; true north points up-and-right, 29 degrees clockwise from image-up, along the avenues.",
+  "frame_origin_lonlat": [
+    -73.9832,
+    40.7536
+  ],
+  "frame_origin_note": "The Lamp's site (40.7536 N, 73.9832 W) is pack metres (0,0); x_m and y_m are metres from it in the pack frame.",
+  "x_m": [
+    -1136.5,
+    632.0
+  ],
+  "y_m": [
+    -631.0,
+    1115.05
+  ],
+  "size_m": [
+    1768.5,
+    1746.05
+  ],
+  "corners_lonlat": {
+    "top_left": [
+      -73.988577,
+      40.767333
+    ],
+    "top_right": [
+      -73.970235,
+      40.759618
+    ],
+    "bottom_left": [
+      -73.998615,
+      40.753592
+    ],
+    "bottom_right": [
+      -73.980273,
+      40.745877
+    ]
+  },
+  "corners_note": "Corners of the rotated image rectangle (flat local projection, 111320*cos(lat) m/deg lon, 111132 m/deg lat). The data itself fills a rounded diamond inside it; corners of the image are empty.",
+  "H_MAX_m": 430,
+  "height_scale": "value/255*430 metres; no lot is clipped (tallest real 427.0 m)",
+  "lots_drawn": 1343,
+  "tallest_lot": {
+    "pack_id": 887,
+    "real_height_m": 427.0
+  },
+  "tallest_generated_m": 240.0,
+  "channels": {
+    "R": "REAL roof height of the building footprint above its ground, metres, 0..430 -> 0..255 (0 = street/open). Source field height_roof (feet) converted to cm, then rounded to the nearest half metre cell by the pack.",
+    "G": "GAME-GENERATED height of the same lot by the Deco rule, metres on the same scale: storeys(rank, footprint) * 4 m. rank = the lot's real height rank among all 1,343 lots (ties share the middle), mapped 8-20 storeys over rank 0-0.60, 20-45 over 0.60-0.92, 45-60 over 0.92-1.00, capped at 6*sqrt(footprint m2) m/4 m storeys, minimum 2. Max 60 storeys = 240 m.",
+    "B": "255 inside any lot, 0 in streets and open ground",
+    "A": "per-lot hash 1..254, chosen so no two lots that touch share a value (0 adjacent equal pairs); 255 in streets. Unassociated alpha, RGB not premultiplied (verified by decoding the PNG back: 0 byte differences)."
+  },
+  "real_vs_generated": {
+    "real_surveyed": "Footprint outline and roof height (R) come from NYC's surveyed building footprints; so does the 29-degree grid alignment of the city.",
+    "game_own": "G is not read from the game's engine output; it is the game's own Deco storey rule (core/city/real.cpp deco_storeys_on, core/city/rule.h constants) re-implemented from source over the pack's lots. It is the plain Deco rule only: the game's later district plan (core/city/plan.cpp) can substitute other families and storey counts on some lots, which are not reproduced. The pack's partition (cells given to one lot where footprints overlap, squared outlines, half-metre cells) is the game's own processing of the real outlines."
+  },
+  "pack_note": "The 1,343 lots are the pack's own; the 7 of the 1,350 source footprints with no roof height (or under 16 cells) were dropped by tools/citypack.py. Raster is nearest-cell sampling of the pack's half-metre cells at pixel centres, so lots narrower than about 1.7 m can alias.",
+  "source": "NYC Open Data, Building Footprints (dataset 5zhs-2jue family; DoITT/OTI), 1,350 footprints of Midtown Manhattan read 12 Nov 2026 as data/sample/midtown-footprints.json (SHA-256 1021d277...f8c).",
+  "licence": "The repo's data/SOURCES.md and docs/city.md give the terms as NYC Open Data's: \"no restrictions on the use of Open Data\". The dataset's own page carries no licence (license: null). That reading of NYC's terms of use (www.nyc.gov/opendata) was made by the repo's planning session and is noted there as not re-checked.",
+  "repo_paths": [
+    "Heretic/data/pack/midtown.pack",
+    "Heretic/data/sample/midtown-footprints.json (source rows, same lots before baking)",
+    "Heretic/tools/citypack.py (pack format, frame, partition)",
+    "Heretic/core/city/pack.h, pack.cpp (reader)",
+    "Heretic/core/city/real.cpp, real.h, rule.h (rank and Deco storeys)",
+    "Heretic/data/SOURCES.md, docs/city.md (credits and terms)"
+  ]
+}

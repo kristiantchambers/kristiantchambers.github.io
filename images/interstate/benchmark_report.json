@@ -1,0 +1,16 @@
+{
+  "gpu_device": "Apple M5 Max",
+  "hardware_raytracing": true,
+  "metal3_supported": true,
+  "resolution": "2560x1440",
+  "resident_chunks": 3985,
+  "capture_suite": {
+    "initial_stream_chunks": 108295,
+    "initial_stream_ms": 7765.0,
+    "raster_frames_rendered": 25,
+    "raster_avg_frame_ms": 8.65,
+    "rt_preview_samples": 32
+  },
+  "world_seed": 1337,
+  "generator_version": 2
+}

@@ -1,0 +1,158 @@
+{
+ "encoding": {
+  "format": "8-bit RGBA PNG, no colour management",
+  "R": "normal x = (h[x-1]-h[x+1])/(2 dx) * ve, normalised with z=1, mapped -1..1 to 0..255",
+  "G": "normal y = (h[row-1]-h[row+1])/(2 dx) * ve, same normalisation (image y runs down, as in src/scripts/stig/ground-gen.ts)",
+  "B": "height, tile min..max mapped to 0..255",
+  "A": "255",
+  "normalsSpan": "ve chosen per tile so the 98th percentile of |n.xy| is about 0.75",
+  "northUp": "assumed, not verified in the source arrays"
+ },
+ "tiles": [
+  {
+   "file": "pilgrim-grand-canyon-lv75.png",
+   "place": "Grand Canyon, Arizona (held-out tile grand-canyon-x41y402, world 6317040,3003150)",
+   "model": "lv75-v2-karst (LevelUNet-v2, 1-step, 30 m to 7.5 m)",
+   "level": "lv75",
+   "cellSizeM": 7.5,
+   "widthCells": 720,
+   "heightCells": 720,
+   "extentM": [
+    5400.0,
+    5400.0
+   ],
+   "sourcePath": "build/td-train/exam/lv75-karst-s192-grounds.npz (key canyon)",
+   "sourceDate": "2026-11-21",
+   "heightRangeM": [
+    1093.47,
+    2271.32
+   ],
+   "verticalExaggerationForNormals": 0.6,
+   "realLidarPair": "USGS 10 m survey resampled to 7.5 m: runtime/tdrt/tools/train/exam_windows.npz key canyon_survey7 (720x720, same window; a survey DEM, not lidar)",
+   "provenance": "Drawn by the adopted tower-karst 7.5 m model run through the exam harness (runtime/tdrt/tools/train/exam.py, run folder build/tdrt/lv75-v2-karst-models) over the central 5.4 km of the held-out Grand Canyon tile.",
+   "resampled": false,
+   "notes": "written at native size (source is not larger than 768 px)"
+  },
+  {
+   "file": "pilgrim-naeroyfjord-lv-walk-2m.png",
+   "place": "Naeroyfjord walls, Norway (60.942N 7.175E)",
+   "model": "lv-walk-v2 (student-g2500, 1 step)",
+   "level": "walk 2 m",
+   "cellSizeM": 2.0,
+   "widthCells": 256,
+   "heightCells": 256,
+   "extentM": [
+    512.0,
+    512.0
+   ],
+   "sourcePath": "build/td-train/lv-walk-v2-b/grounds-g2500-1step.npz (key w2_fjords-no2-h0)",
+   "sourceDate": "2026-11-22",
+   "heightRangeM": [
+    369.73,
+    1115.34
+   ],
+   "verticalExaggerationForNormals": 0.35,
+   "realLidarPair": "Real 2 m lidar: runtime/tdrt/tools/train/exam_walk_windows.npz key w_real_0 (256x256, same window)",
+   "provenance": "The adopted walk model drawing a 512 m window of a steep fjord wall from an 8 m coarse input; about 46% of the ground is over 45 degrees.",
+   "resampled": false,
+   "notes": "written at native size (source is not larger than 768 px)"
+  },
+  {
+   "file": "pilgrim-libo-karst-walk-2m.png",
+   "place": "Libo cone karst, Guizhou (game world corner -4542900,-680020)",
+   "model": "game cascade at Libo (lv30-v2-karst, lv75-v2-karst, lv-walk-v2); producing command not documented",
+   "level": "walk 2 m (live game ground)",
+   "cellSizeM": 2.0,
+   "widthCells": 301,
+   "heightCells": 301,
+   "extentM": [
+    602.0,
+    602.0
+   ],
+   "sourcePath": "build/verify-cliff-c1/libo_ground_2m.npy (+ libo_ground_2m.json)",
+   "sourceDate": "2026-11-23",
+   "heightRangeM": [
+    423.02,
+    646.17
+   ],
+   "verticalExaggerationForNormals": 0.35,
+   "realLidarPair": "none",
+   "provenance": "A 301x301 ground dumped from the game on 23 Nov during the cliff-overhaul check at the Libo site; the dumping script was not found, so which model passes made it is inferred from the 23 Nov launch defaults, not confirmed. Float64 in the source.",
+   "resampled": false,
+   "notes": "written at native size (source is not larger than 768 px)"
+  },
+  {
+   "file": "pilgrim-vanoise-cascade-2m.png",
+   "place": "Vanoise alpine wall, French Alps (45.361N 6.729E)",
+   "model": "lv-walk-v2 (student-g2500, 1 step), first pass of the 8 m to 2 m to 0.5 m cascade",
+   "level": "walk pass 1, 2 m",
+   "cellSizeM": 2.0,
+   "widthCells": 256,
+   "heightCells": 256,
+   "extentM": [
+    512.0,
+    512.0
+   ],
+   "sourcePath": "build/td-train/lv-walk-v2-b/grounds-g2500-1step.npz (key casc2m_glacial-fr-h0)",
+   "sourceDate": "2026-11-22",
+   "heightRangeM": [
+    2164.28,
+    2610.88
+   ],
+   "verticalExaggerationForNormals": 0.45,
+   "realLidarPair": "Real 0.5 m lidar (and its 2 m mean): exam_walk_windows.npz keys c_real2_1 and c_real05_1",
+   "provenance": "The cascade test: a true 8 m coarse input drawn to 2 m in one pass; the alpine wall's ridges and gullies are the model's.",
+   "resampled": false,
+   "notes": "written at native size (source is not larger than 768 px)"
+  },
+  {
+   "file": "pilgrim-nd-badlands-walk-2m.png",
+   "place": "North Dakota badlands (47.215N 103.402W)",
+   "model": "lv-walk-v2 (student-g2500, 1 step)",
+   "level": "walk 2 m",
+   "cellSizeM": 2.0,
+   "widthCells": 256,
+   "heightCells": 256,
+   "extentM": [
+    512.0,
+    512.0
+   ],
+   "sourcePath": "build/td-train/lv-walk-v2-b/grounds-g2500-1step.npz (key w2_badlands-h000)",
+   "sourceDate": "2026-11-22",
+   "heightRangeM": [
+    724.83,
+    822.06
+   ],
+   "verticalExaggerationForNormals": 1.05,
+   "realLidarPair": "Real 2 m lidar: exam_walk_windows.npz key w_real_5",
+   "provenance": "Eroded buttes and drainage in a 512 m window with 97 m of relief, drawn by the adopted walk model.",
+   "resampled": false,
+   "notes": "written at native size (source is not larger than 768 px)"
+  },
+  {
+   "file": "pilgrim-vercors-rim-walk-0p5m.png",
+   "place": "Vercors cliff rim, France (45.074N 5.436E)",
+   "model": "lv-walk-v2 (student-g2500, 1 step)",
+   "level": "walk 0.5 m",
+   "cellSizeM": 0.5,
+   "widthCells": 256,
+   "heightCells": 256,
+   "extentM": [
+    128.0,
+    128.0
+   ],
+   "sourcePath": "build/td-train/lv-walk-v2-b/grounds-g2500-1step.npz (key w05_tablemountains-fr4-h0)",
+   "sourceDate": "2026-11-22",
+   "heightRangeM": [
+    615.77,
+    985.35
+   ],
+   "verticalExaggerationForNormals": 0.1,
+   "realLidarPair": "Real 0.5 m lidar: exam_walk_windows.npz key w_real_18",
+   "provenance": "A 128 m window of a limestone cliff rim at 0.5 m cells, about 51% of it over 45 degrees, drawn at foot-patch scale.",
+   "resampled": false,
+   "notes": "written at native size (source is not larger than 768 px)"
+  }
+ ],
+ "licenceNote": "private game output; use approved by the owner"
+}

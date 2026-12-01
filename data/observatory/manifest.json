@@ -1,0 +1,318 @@
+{
+  "generatedBy": "scripts/pack-observatory-data.py",
+  "canyon": {
+    "id": "grand-canyon-lv75",
+    "title": "Grand Canyon \u00b7 grand-canyon-x41y402",
+    "place": "Arizona, USA",
+    "scaleLabel": "30 m \u2192 7.5 m \u00b7 lv75-v2-karst",
+    "cellSizeM": 7.5,
+    "extentM": 5400,
+    "hMinM": 1093.47,
+    "hMaxM": 2285.0,
+    "reliefM": 1191.5,
+    "stats": {
+      "inputSub30m": "1.30 m",
+      "modelSub30m": "2.98 m (90%)",
+      "truthSub30m": "3.31 m (USGS 10 m)",
+      "aneMs": "23.6 ms \u00b7 21/21 tiles \u00b120%"
+    },
+    "inputUrl": "/data/observatory/canyon-lv75-input.png",
+    "modelUrl": "/data/observatory/canyon-lv75-model.png",
+    "truthUrl": "/data/observatory/canyon-lv75-truth.png"
+  },
+  "walks": [
+    {
+      "id": "naeroyfjord",
+      "title": "N\u00e6r\u00f8yfjord Walls",
+      "place": "Norway \u00b7 2 m lidar",
+      "scaleLabel": "8 m \u2192 2 m \u00b7 lv-walk-v2 (1-step)",
+      "cellSizeM": 2.0,
+      "extentM": 512.0,
+      "hMinM": 369.4,
+      "hMaxM": 1115.34,
+      "reliefM": 745.9,
+      "over45Pct": 46.6,
+      "note": "46.6% > 45\u00b0 slope",
+      "stats": {
+        "aneMs": "18.6 ms \u00b7 20/20 tiles \u00b120%"
+      },
+      "inputUrl": "/data/observatory/naeroyfjord-input.png",
+      "modelUrl": "/data/observatory/naeroyfjord-model.png",
+      "truthUrl": "/data/observatory/naeroyfjord-truth.png"
+    },
+    {
+      "id": "badlands",
+      "title": "North Dakota Badlands",
+      "place": "USA \u00b7 2 m lidar",
+      "scaleLabel": "8 m \u2192 2 m \u00b7 lv-walk-v2 (1-step)",
+      "cellSizeM": 2.0,
+      "extentM": 512.0,
+      "hMinM": 724.72,
+      "hMaxM": 822.06,
+      "reliefM": 97.3,
+      "over45Pct": 4.0,
+      "note": "Eroded buttes & drainage",
+      "stats": {
+        "aneMs": "18.6 ms \u00b7 20/20 tiles \u00b120%"
+      },
+      "inputUrl": "/data/observatory/badlands-input.png",
+      "modelUrl": "/data/observatory/badlands-model.png",
+      "truthUrl": "/data/observatory/badlands-truth.png"
+    },
+    {
+      "id": "waitomo-karst",
+      "title": "Waitomo Cone Karst",
+      "place": "New Zealand \u00b7 2 m lidar",
+      "scaleLabel": "8 m \u2192 2 m \u00b7 lv-walk-v2 (1-step)",
+      "cellSizeM": 2.0,
+      "extentM": 512.0,
+      "hMinM": 115.31,
+      "hMaxM": 499.86,
+      "reliefM": 384.6,
+      "over45Pct": 12.1,
+      "note": "Dense limestone dolines",
+      "stats": {
+        "aneMs": "18.6 ms \u00b7 20/20 tiles \u00b120%"
+      },
+      "inputUrl": "/data/observatory/waitomo-karst-input.png",
+      "modelUrl": "/data/observatory/waitomo-karst-model.png",
+      "truthUrl": "/data/observatory/waitomo-karst-truth.png"
+    },
+    {
+      "id": "kauai-walls",
+      "title": "Kauai Volcanic Walls",
+      "place": "Hawaii \u00b7 2 m lidar",
+      "scaleLabel": "8 m \u2192 2 m \u00b7 lv-walk-v2 (1-step)",
+      "cellSizeM": 2.0,
+      "extentM": 512.0,
+      "hMinM": 399.44,
+      "hMaxM": 597.44,
+      "reliefM": 198.0,
+      "over45Pct": 12.7,
+      "note": "Fluted volcanic ridges",
+      "stats": {
+        "aneMs": "18.6 ms \u00b7 20/20 tiles \u00b120%"
+      },
+      "inputUrl": "/data/observatory/kauai-walls-input.png",
+      "modelUrl": "/data/observatory/kauai-walls-model.png",
+      "truthUrl": "/data/observatory/kauai-walls-truth.png"
+    },
+    {
+      "id": "vercors-rim",
+      "title": "Vercors Cliff Rim",
+      "place": "France \u00b7 0.5 m lidar",
+      "scaleLabel": "2 m \u2192 0.5 m \u00b7 lv-walk-v2 (1-step)",
+      "cellSizeM": 0.5,
+      "extentM": 128.0,
+      "hMinM": 615.77,
+      "hMaxM": 985.37,
+      "reliefM": 369.6,
+      "over45Pct": 50.9,
+      "note": "51% > 45\u00b0 limestone rim",
+      "stats": {
+        "aneMs": "18.6 ms \u00b7 20/20 tiles \u00b120%"
+      },
+      "inputUrl": "/data/observatory/vercors-rim-input.png",
+      "modelUrl": "/data/observatory/vercors-rim-model.png",
+      "truthUrl": "/data/observatory/vercors-rim-truth.png"
+    }
+  ],
+  "evolution": {
+    "site": "N\u00e6r\u00f8yfjord Walls, Norway \u00b7 512 m \u00d7 512 m \u00b7 2 m cells",
+    "hMinM": 369.4,
+    "hMaxM": 1115.43,
+    "stages": [
+      {
+        "id": "10k",
+        "label": "10k steps \u00b7 early teacher",
+        "url": "/data/observatory/fjord-evo-10k.png"
+      },
+      {
+        "id": "20k",
+        "label": "20k steps \u00b7 structure forming",
+        "url": "/data/observatory/fjord-evo-20k.png"
+      },
+      {
+        "id": "40k",
+        "label": "40k steps \u00b7 ridge acuity",
+        "url": "/data/observatory/fjord-evo-40k.png"
+      },
+      {
+        "id": "100k",
+        "label": "100k steps \u00b7 full teacher",
+        "url": "/data/observatory/fjord-evo-100k.png"
+      },
+      {
+        "id": "1step",
+        "label": "1-step ANE student (18.6 ms)",
+        "url": "/data/observatory/fjord-evo-student.png"
+      },
+      {
+        "id": "truth",
+        "label": "2 m real survey lidar",
+        "url": "/data/observatory/fjord-evo-truth.png"
+      }
+    ]
+  },
+  "macro": [
+    {
+      "id": "co-grand-canyon",
+      "title": "Grand Canyon",
+      "place": "Colorado Plateau \u00b7 246 km \u2192 61 km",
+      "sketchUrl": "/data/observatory/macro-co-grand-canyon-7680m.png",
+      "g1Url": "/data/observatory/macro-co-grand-canyon-960m.png",
+      "g2Url": "/data/observatory/macro-co-grand-canyon-240m.png",
+      "hMin960": 516.9,
+      "hMax960": 3591.2,
+      "hMin240": 620.1,
+      "hMax240": 2801.3
+    },
+    {
+      "id": "alps-bernese",
+      "title": "Bernese Alps",
+      "place": "Switzerland \u00b7 246 km \u2192 61 km",
+      "sketchUrl": "/data/observatory/macro-alps-bernese-7680m.png",
+      "g1Url": "/data/observatory/macro-alps-bernese-960m.png",
+      "g2Url": "/data/observatory/macro-alps-bernese-240m.png",
+      "hMin960": 98.5,
+      "hMax960": 4436.1,
+      "hMin240": 486.7,
+      "hMax240": 4043.9
+    },
+    {
+      "id": "norway-sognefjord",
+      "title": "Sognefjord",
+      "place": "Norway \u00b7 246 km \u2192 61 km",
+      "sketchUrl": "/data/observatory/macro-norway-sognefjord-7680m.png",
+      "g1Url": "/data/observatory/macro-norway-sognefjord-960m.png",
+      "g2Url": "/data/observatory/macro-norway-sognefjord-240m.png",
+      "hMin960": -455.1,
+      "hMax960": 2214.6,
+      "hMin240": -1153.2,
+      "hMax240": 1745.0
+    },
+    {
+      "id": "alaska-denali",
+      "title": "Denali Range",
+      "place": "Alaska \u00b7 246 km \u2192 61 km",
+      "sketchUrl": "/data/observatory/macro-alaska-denali-7680m.png",
+      "g1Url": "/data/observatory/macro-alaska-denali-960m.png",
+      "g2Url": "/data/observatory/macro-alaska-denali-240m.png",
+      "hMin960": 22.6,
+      "hMax960": 5919.0,
+      "hMin240": 456.6,
+      "hMax240": 6085.7
+    }
+  ],
+  "stageG": {
+    "earthSheet": "/images/observatory/cascade-earth-g1-g2-lv30.webp",
+    "buyersSheet": "/images/observatory/cascade-buyers-g1-g2-lv30.webp",
+    "earthRegimes": [
+      {
+        "id": "canyon",
+        "label": "Grand Canyon, USA",
+        "note": "Colorado Plateau \u00b7 246 km \u2192 30 m",
+        "stages": [
+          "/images/observatory/earth-canyon-in.webp",
+          "/images/observatory/earth-canyon-g1.webp",
+          "/images/observatory/earth-canyon-g2.webp",
+          "/images/observatory/earth-canyon-truth240.webp",
+          "/images/observatory/earth-canyon-chain30.webp",
+          "/images/observatory/earth-canyon-truth30.webp"
+        ]
+      },
+      {
+        "id": "alps",
+        "label": "Bernese Alps, Switzerland",
+        "note": "Glaciated Alpine Ridges \u00b7 246 km \u2192 30 m",
+        "stages": [
+          "/images/observatory/earth-alps-in.webp",
+          "/images/observatory/earth-alps-g1.webp",
+          "/images/observatory/earth-alps-g2.webp",
+          "/images/observatory/earth-alps-truth240.webp",
+          "/images/observatory/earth-alps-chain30.webp",
+          "/images/observatory/earth-alps-truth30.webp"
+        ]
+      },
+      {
+        "id": "fjord",
+        "label": "Sognefjord, Norway",
+        "note": "Submerged Glacial Walls \u00b7 246 km \u2192 30 m",
+        "stages": [
+          "/images/observatory/earth-fjord-in.webp",
+          "/images/observatory/earth-fjord-g1.webp",
+          "/images/observatory/earth-fjord-g2.webp",
+          "/images/observatory/earth-fjord-truth240.webp",
+          "/images/observatory/earth-fjord-chain30.webp",
+          "/images/observatory/earth-fjord-truth30.webp"
+        ]
+      },
+      {
+        "id": "denali",
+        "label": "Denali Range, Alaska",
+        "note": "Sub-Arctic Massif \u00b7 246 km \u2192 30 m",
+        "stages": [
+          "/images/observatory/earth-denali-in.webp",
+          "/images/observatory/earth-denali-g1.webp",
+          "/images/observatory/earth-denali-g2.webp",
+          "/images/observatory/earth-denali-truth240.webp",
+          "/images/observatory/earth-denali-chain30.webp",
+          "/images/observatory/earth-denali-truth30.webp"
+        ]
+      }
+    ],
+    "buyers": [
+      {
+        "id": "blockout",
+        "label": "Grey Blockout",
+        "note": "Smooth low-frequency plateau \u2192 G1 tectonic spine \u2192 G2 alpine drainage \u2192 30 m strata",
+        "stages": [
+          "/images/observatory/buyer-blockout-input.webp",
+          "/images/observatory/buyer-blockout-g1.webp",
+          "/images/observatory/buyer-blockout-g2.webp",
+          "/images/observatory/buyer-blockout-lv30.webp"
+        ]
+      },
+      {
+        "id": "noise",
+        "label": "Plain Noise",
+        "note": "Synthetic fractal blobs \u2192 G1 continental relief \u2192 G2 valleys \u2192 30 m terrain",
+        "stages": [
+          "/images/observatory/buyer-noise-input.webp",
+          "/images/observatory/buyer-noise-g1.webp",
+          "/images/observatory/buyer-noise-g2.webp",
+          "/images/observatory/buyer-noise-lv30.webp"
+        ]
+      },
+      {
+        "id": "azgaar",
+        "label": "Azgaar Voronoi Map",
+        "note": "Stepped polygonal fantasy continents \u2192 eroded ridgelines & dendritic coastlines",
+        "stages": [
+          "/images/observatory/buyer-azgaar-input.webp",
+          "/images/observatory/buyer-azgaar-g1.webp",
+          "/images/observatory/buyer-azgaar-g2.webp",
+          "/images/observatory/buyer-azgaar-lv30.webp"
+        ]
+      },
+      {
+        "id": "sketch",
+        "label": "Contour Sketch",
+        "note": "Hand-drawn concentric rings \u2192 rimmed massif & sharp 30 m gullies",
+        "stages": [
+          "/images/observatory/buyer-sketch-input.webp",
+          "/images/observatory/buyer-sketch-g1.webp",
+          "/images/observatory/buyer-sketch-g2.webp",
+          "/images/observatory/buyer-sketch-lv30.webp"
+        ]
+      }
+    ]
+  },
+  "heretic": {
+    "binUrl": "/data/observatory/heretic-instinct.bin",
+    "metaUrl": "/data/observatory/heretic-instinct.json",
+    "bytes": 61932,
+    "cases": 16,
+    "weights": 15474
+  }
+}

@@ -1,0 +1,89 @@
+{
+ "image": "current-canyon-from-above.png",
+ "size_px": [
+  2910,
+  720
+ ],
+ "panels": [
+  "input (Copernicus 30 m, spline-upsampled)",
+  "current model output",
+  "current model output (duplicate)",
+  "USGS 10 m survey at 7.5 m"
+ ],
+ "layout": "4 square panels of 720 px, 10 px black gutters, no margin, no text; north-up ASSUMED (rows increase downward, as the arrays are stored; the files carry no georeference)",
+ "tile": {
+  "name": "grand-canyon-x41y402",
+  "world_m": [
+   6317040,
+   3003150
+  ],
+  "cell_m": 7.5,
+  "cells": 720,
+  "extent_km": 5.4,
+  "note": "Not the site of the 18 Nov sheet (6301440, 2983680). A different Grand Canyon tile, held out of training."
+ },
+ "model": {
+  "name": "lv75-v2-karst",
+  "arch": "LevelUNet-v2",
+  "weights": "student-karst-75.pt",
+  "files_dated": "2026-11-21",
+  "folder": "build/tdrt/lv75-v2-karst-models",
+  "one_step": true,
+  "exam_run": "build/td-train/exam/lv75-karst-s192.json (s128 canyon array is identical)",
+  "produced_by": "runtime/tdrt/tools/train/exam.py draw(), the runtime's tdrt_bench wall"
+ },
+ "sources": {
+  "input": "runtime/tdrt/tools/train/exam_windows.npz key canyon_cop30 (464x464 uint16, steps 0.05 m, base 843.0 m; Copernicus 30 m over 13.92 km), upsampled by fine_chain_check.spline_at(cop30, 1856, 7.5) (interpolating cubic B-spline, the levels' up30), cropped [64:1792,64:1792][504:1224,504:1224] exactly as exam.py crops the drawn ground (BOX). Computed by me for this page; the model's drawn ground is the model's correction of this same spline-upsampled lattice.",
+  "model": "build/td-train/exam/lv75-karst-s192-grounds.npz key canyon (720x720 float32 m), as recorded by the exam",
+  "survey": "runtime/tdrt/tools/train/exam_windows.npz key canyon_survey7 (720x720 uint16, step 0.05 m, base 1095.0 m): USGS 10 m survey resampled to 7.5 m over the middle 5.4 km"
+ },
+ "light": "exam.py sheet() shade(): one light from the NW, 45 deg up, no vertical exaggeration: clip((gx*0.5+gy*0.5+0.7071)/sqrt(gx^2+gy^2+1),0,1), gradients at 7.5 m; then one common stretch for all four panels, percentile 0.5..99.5 -> 0..255 (about 2% of pixels black, 0.5% white). The old sheet's own shader/light could not be found (fine_sheet.py's differs); picture matches look only approximately.",
+ "numbers": {
+  "window": "720x720 cells = 5.4 km; relief measured on the inner 696x696 (12-cell border dropped)",
+  "relief_under_30m_definition": "exam.py under(): RMS of (height - gaussian_filter(height, sigma=2.0 cells = 15 m)) over the window less a 12-cell border. Same measure as the 18 Nov README's 'height less its 30 m Gaussian, RMS' (that is the 15 m-sigma Gaussian, 30 m full width).",
+  "relief_under_30m_m": {
+   "input": 1.3,
+   "current_model": 2.98,
+   "survey": 3.31
+  },
+  "share_of_survey": {
+   "input": 0.39,
+   "current_model": 0.9
+  },
+  "rms_difference_m": {
+   "model_vs_survey": 10.67,
+   "input_vs_survey": 10.41,
+   "definition": "sqrt(mean((a-b)^2)) over all 720x720 cells; mean offsets are -0.23 and -0.25 m so demeaned values are the same to 0.01 m"
+  },
+  "computed_by_me_for_this_page": "all of the above",
+  "recorded_by_repo_exam_json (build/td-train/exam/lv75-karst-s192.json, summary.canyon)": {
+   "drawn": {
+    "pieces_per_km2": 14.7,
+    "pct_in_runs_over_1km": 45,
+    "over45_pct": 6.5,
+    "relief_under_30m_m": 2.95,
+    "flat_roughness_m": 1.32
+   },
+   "survey": {
+    "pieces_per_km2": 11.1,
+    "pct_in_runs_over_1km": 51,
+    "over45_pct": 6.3,
+    "relief_under_30m_m": 3.25,
+    "flat_roughness_m": 1.47
+   },
+   "pieces_x_survey": 1.32,
+   "note": "cliffs() uses std over the window less a 24-cell border, so 2.95 and 3.25 differ slightly from my 2.98 and 3.31; I reproduced its 14.7, 11.1, 6.5, 6.3, 2.95, 3.25 exactly."
+  },
+  "over45_pct_computed_by_me": {
+   "input": 6.57,
+   "current_model": 6.5,
+   "survey": 6.29
+  }
+ },
+ "provenance": {
+  "1": "What the model was given: Copernicus 30 m cells over this tile (13.92 km, 464x464), cubic-spline upsampled to 7.5 m, cropped to the middle 5.4 km; no lidar, no survey.",
+  "2": "What lv75-v2-karst draws: the model's 7.5 m wall ground for this tile, drawn by the runtime bench as the game calls it, as saved by exam.py on 21 Nov 2026.",
+  "3": "The same model ground as panel 2, repeated only to keep the four-panel layout of the old sheet.",
+  "4": "The survey: USGS's 10 m survey of the same tile resampled to 7.5 m; the model never trained on this tile."
+ }
+}

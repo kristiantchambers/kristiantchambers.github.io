@@ -1,0 +1,546 @@
+{
+ "name": "orkin-admiralty-floor",
+ "image": {
+  "file": "orkin-admiralty-floor.png",
+  "width": 1024,
+  "height": 679,
+  "channels": {
+   "R": "sea depth below sea level, metres, 0..D_MAX mapped to 0..255 (0 on land; deeper than D_MAX clipped)",
+   "G": "land elevation above sea level, metres, 0..E_MAX mapped to 0..255 (0 at sea; higher clipped)",
+   "B": "255 = sea, 0 = land",
+   "A": "255 everywhere, carries no data"
+  },
+  "northUp": true
+ },
+ "D_MAX": 250,
+ "E_MAX": 300,
+ "extent": {
+  "west": -122.95,
+  "east": -122.35,
+  "south": 47.9,
+  "north": 48.168,
+  "corners": {
+   "nw": [
+    -122.95,
+    48.168
+   ],
+   "ne": [
+    -122.35,
+    48.168
+   ],
+   "se": [
+    -122.35,
+    47.9
+   ],
+   "sw": [
+    -122.95,
+    47.9
+   ]
+  },
+  "cornersNote": "[lon, lat]"
+ },
+ "pixelSizeM": {
+  "x": 43.6,
+  "y": 43.6
+ },
+ "extentSizeKm": {
+  "width": 44.66,
+  "height": 29.63
+ },
+ "clipped": {
+  "seaPixelsDeeperThanDMax": 0,
+  "landPixelsHigherThanEMax": 16111,
+  "maxSeaDepthM": 223,
+  "maxLandElevationM": 640
+ },
+ "source": {
+  "file": "data/salish-relief.png (Orkin)",
+  "cellSizeDeg": {
+   "lon": 0.0025390624999999944,
+   "lat": 0.001700000000000003
+  },
+  "cellSizeM": {
+   "x": 189,
+   "y": 188
+  },
+  "grid": [
+   512,
+   1000
+  ],
+  "resampling": "bilinear, sea depth and land elevation interpolated separately (sea/land weighted) so the coast does not blend; sea/land decided at 0.5",
+  "nativeNote": "The source grid is about 190 m per cell; the 1024 px image is about 44 m per pixel, so it is the 190 m data resampled about 4x. No detail finer than ~190 m is real."
+ },
+ "inpainting": {
+  "rule": "In the build, a sea cell whose source depth was shallower than 12 m is treated as having no usable bathymetry and is filled by Laplace relaxation from measured depths (shore held at -2 m). The per-cell flag is not stored in the data file, and rebuilding it needs the network.",
+  "wholeGrid": {
+   "approximatedSeaCells": 61173,
+   "seaCells": 184166,
+   "share": 0.3322
+  },
+  "thisExtent": {
+   "seaPixels": 346614,
+   "seaPixelsShallowerThan12m": 40124,
+   "shareLowerBound": 0.1158,
+   "note": "Lower bound estimated from the exported depths: every sea cell shallower than 12 m is inpainted by construction; deeper cells can also be inpainted (relaxation can exceed 12 m), so the true share is somewhat higher. Treat nearshore shallows as approximate."
+  }
+ },
+ "attribution": {
+  "reliefFile": "Elevation: AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1, NOAA). Coastline: © OpenStreetMap contributors.",
+  "readmeCredits": [
+   "Elevation (US): USGS 3D Elevation Program, 1/3 arc-second DEM (COGs on AWS) - public domain (credited in the README for the shoreline panoramas; the relief file itself is built from the AWS Terrain Tiles below)",
+   "Elevation outside the US, bathymetry: AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1, NOAA, CDEM...) - open, attribution",
+   "Coastline / sea mask: © OpenStreetMap contributors (via OpenFreeMap / OpenMapTiles) - ODbL",
+   "Orca sightings: Acartia data cooperative (Orca Network, Orcasound, Whale Alert, ...) - Creative Commons, per Acartia's community guidelines"
+  ],
+  "approximation": "Sea cells without source bathymetry are inpainted from neighboring depths."
+ },
+ "shorePoints": [
+  {
+   "id": "point-no-point",
+   "name": "Point No Point",
+   "lon": -122.5262,
+   "lat": 47.9122,
+   "x": 0.7063,
+   "y": 0.9545
+  },
+  {
+   "id": "possession-beach",
+   "name": "Possession Beach",
+   "lon": -122.3797,
+   "lat": 47.9061,
+   "x": 0.9505,
+   "y": 0.9772
+  },
+  {
+   "id": "langley",
+   "name": "Langley Seawall Park",
+   "lon": -122.4062,
+   "lat": 48.0404,
+   "x": 0.9063,
+   "y": 0.4761
+  },
+  {
+   "id": "bush-point",
+   "name": "Bush Point",
+   "lon": -122.6047,
+   "lat": 48.0326,
+   "x": 0.5755,
+   "y": 0.5052
+  },
+  {
+   "id": "fort-casey",
+   "name": "Fort Casey",
+   "lon": -122.6797,
+   "lat": 48.1597,
+   "x": 0.4505,
+   "y": 0.031
+  },
+  {
+   "id": "point-wilson",
+   "name": "Point Wilson",
+   "lon": -122.7558,
+   "lat": 48.1437,
+   "x": 0.3237,
+   "y": 0.0907
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "point-no-point",
+   "name": "Point No Point",
+   "kind": "shore",
+   "lon": -122.527,
+   "lat": 47.912,
+   "x": 0.705,
+   "y": 0.9552
+  },
+  {
+   "id": "hansville",
+   "name": "Hansville",
+   "kind": "shore",
+   "lon": -122.548,
+   "lat": 47.918,
+   "x": 0.67,
+   "y": 0.9328
+  },
+  {
+   "id": "foulweather",
+   "name": "Foulweather Bluff",
+   "kind": "shore",
+   "lon": -122.61,
+   "lat": 47.93,
+   "x": 0.5667,
+   "y": 0.8881
+  },
+  {
+   "id": "possession-point",
+   "name": "Possession Point",
+   "kind": "shore",
+   "lon": -122.381,
+   "lat": 47.902,
+   "x": 0.9483,
+   "y": 0.9925
+  },
+  {
+   "id": "clinton",
+   "name": "Clinton",
+   "kind": "shore",
+   "lon": -122.352,
+   "lat": 47.975,
+   "x": 0.9967,
+   "y": 0.7201
+  },
+  {
+   "id": "double-bluff",
+   "name": "Double Bluff",
+   "kind": "shore",
+   "lon": -122.51,
+   "lat": 47.98,
+   "x": 0.7333,
+   "y": 0.7015
+  },
+  {
+   "id": "mutiny-bay",
+   "name": "Mutiny Bay",
+   "kind": "shore",
+   "lon": -122.56,
+   "lat": 47.998,
+   "x": 0.65,
+   "y": 0.6343
+  },
+  {
+   "id": "bush-point",
+   "name": "Bush Point",
+   "kind": "shore",
+   "lon": -122.607,
+   "lat": 48.032,
+   "x": 0.5717,
+   "y": 0.5075
+  },
+  {
+   "id": "lagoon-point",
+   "name": "Lagoon Point",
+   "kind": "shore",
+   "lon": -122.613,
+   "lat": 48.075,
+   "x": 0.5617,
+   "y": 0.347
+  },
+  {
+   "id": "port-ludlow",
+   "name": "Port Ludlow",
+   "kind": "shore",
+   "lon": -122.685,
+   "lat": 47.925,
+   "x": 0.4417,
+   "y": 0.9067
+  },
+  {
+   "id": "indian-island",
+   "name": "Indian Island",
+   "kind": "island",
+   "lon": -122.72,
+   "lat": 48.05,
+   "x": 0.3833,
+   "y": 0.4403
+  },
+  {
+   "id": "langley",
+   "name": "Langley",
+   "kind": "city",
+   "lon": -122.406,
+   "lat": 48.04,
+   "x": 0.9067,
+   "y": 0.4776
+  },
+  {
+   "id": "camano",
+   "name": "Camano Island",
+   "kind": "island",
+   "lon": -122.49,
+   "lat": 48.122,
+   "x": 0.7667,
+   "y": 0.1716
+  },
+  {
+   "id": "marrowstone",
+   "name": "Marrowstone Point",
+   "kind": "shore",
+   "lon": -122.69,
+   "lat": 48.102,
+   "x": 0.4333,
+   "y": 0.2463
+  },
+  {
+   "id": "port-townsend",
+   "name": "Port Townsend",
+   "kind": "city",
+   "lon": -122.76,
+   "lat": 48.117,
+   "x": 0.3167,
+   "y": 0.1903
+  },
+  {
+   "id": "point-wilson",
+   "name": "Point Wilson",
+   "kind": "shore",
+   "lon": -122.755,
+   "lat": 48.144,
+   "x": 0.325,
+   "y": 0.0896
+  },
+  {
+   "id": "admiralty-head",
+   "name": "Admiralty Head",
+   "kind": "shore",
+   "lon": -122.68,
+   "lat": 48.158,
+   "x": 0.45,
+   "y": 0.0373
+  }
+ ],
+ "nov2": [
+  {
+   "timeUtc": "2026-11-02T18:58Z",
+   "lon": -122.35182,
+   "lat": 47.93867,
+   "x": 0.997,
+   "y": 0.8557,
+   "inExtent": true,
+   "pods": [
+    "T37A",
+    "T37A2",
+    "T37A4"
+   ],
+   "direction": "south"
+  },
+  {
+   "timeUtc": "2026-11-02T19:02Z",
+   "lon": -122.34718,
+   "lat": 47.93154,
+   "x": 1.0047,
+   "y": 0.8823,
+   "inExtent": false,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "south"
+  },
+  {
+   "timeUtc": "2026-11-02T19:20Z",
+   "lon": -122.35628,
+   "lat": 47.92211,
+   "x": 0.9895,
+   "y": 0.9175,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "south"
+  },
+  {
+   "timeUtc": "2026-11-02T19:29Z",
+   "lon": -122.36649,
+   "lat": 47.90974,
+   "x": 0.9725,
+   "y": 0.9637,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "south"
+  },
+  {
+   "timeUtc": "2026-11-02T19:33Z",
+   "lon": -122.37516,
+   "lat": 47.90618,
+   "x": 0.9581,
+   "y": 0.9769,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "south"
+  },
+  {
+   "timeUtc": "2026-11-02T19:44Z",
+   "lon": -122.40246,
+   "lat": 47.91193,
+   "x": 0.9126,
+   "y": 0.9555,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "milling"
+  },
+  {
+   "timeUtc": "2026-11-02T19:51Z",
+   "lon": -122.39868,
+   "lat": 47.90048,
+   "x": 0.9189,
+   "y": 0.9982,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "southeast"
+  },
+  {
+   "timeUtc": "2026-11-02T20:12Z",
+   "lon": -122.41894,
+   "lat": 47.90054,
+   "x": 0.8851,
+   "y": 0.998,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "west"
+  },
+  {
+   "timeUtc": "2026-11-02T20:40Z",
+   "lon": -122.4543,
+   "lat": 47.94057,
+   "x": 0.8262,
+   "y": 0.8486,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "north"
+  },
+  {
+   "timeUtc": "2026-11-02T21:30Z",
+   "lon": -122.46872,
+   "lat": 47.94575,
+   "x": 0.8021,
+   "y": 0.8293,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "milling"
+  },
+  {
+   "timeUtc": "2026-11-02T21:46Z",
+   "lon": -122.48331,
+   "lat": 47.9469,
+   "x": 0.7778,
+   "y": 0.825,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "west-northwest"
+  },
+  {
+   "timeUtc": "2026-11-02T21:56Z",
+   "lon": -122.5621,
+   "lat": 47.96196,
+   "x": 0.6465,
+   "y": 0.7688,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "north"
+  },
+  {
+   "timeUtc": "2026-11-02T22:40Z",
+   "lon": -122.61635,
+   "lat": 48.03088,
+   "x": 0.5561,
+   "y": 0.5116,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "north"
+  },
+  {
+   "timeUtc": "2026-11-02T22:46Z",
+   "lon": -122.60931,
+   "lat": 48.03088,
+   "x": 0.5678,
+   "y": 0.5116,
+   "inExtent": true,
+   "pods": [
+    "T37A4",
+    "T37A2",
+    "T99C"
+   ],
+   "direction": "unknown"
+  },
+  {
+   "timeUtc": "2026-11-02T23:00Z",
+   "lon": -122.61583,
+   "lat": 48.07884,
+   "x": 0.5569,
+   "y": 0.3327,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "unknown"
+  },
+  {
+   "timeUtc": "2026-11-02T23:19Z",
+   "lon": -122.61875,
+   "lat": 48.08698,
+   "x": 0.5521,
+   "y": 0.3023,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "north"
+  },
+  {
+   "timeUtc": "2026-11-02T23:37Z",
+   "lon": -122.64262,
+   "lat": 48.10866,
+   "x": 0.5123,
+   "y": 0.2214,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "north"
+  },
+  {
+   "timeUtc": "2026-11-02T23:54Z",
+   "lon": -122.67152,
+   "lat": 48.135,
+   "x": 0.4641,
+   "y": 0.1231,
+   "inExtent": true,
+   "pods": [
+    "T37As",
+    "T99s"
+   ],
+   "direction": "north"
+  }
+ ],
+ "nov2Estimate": {
+  "at": "22:00Z",
+  "firstBeach": "bush-point",
+  "windowLocal": "2:30–4:15 PM",
+  "note": "Replayed by tests/live.test.ts (rankBeaches at 2026-11-02T22:00Z ranks Bush Point first and its window covers the 22:40Z report). The window text is from the project brief; the test itself asserts only first place and that the window contains 22:40Z."
+ }
+}
